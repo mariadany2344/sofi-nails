@@ -1,0 +1,308 @@
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --rosa: #db7093;
+    --rosa-claro: #d98eaa;
+    --crema: #faf6f0;
+    --texto: #59464a;
+    --blanco: #ffffff;
+}
+
+body {
+    background-color: var(--crema);
+    font-family: cursive;
+    color: var(--texto);
+    margin: 0;
+    font-style: italic;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: var(--crema);
+}
+
+.logo {
+    color: var(--texto);
+    font-size: 35px;
+    text-decoration: none;
+    font-style: italic;
+}
+
+.encabezado nav{
+    display: flex;
+    gap: 30px;
+}
+
+.encabezado nav a {
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.encabezado nav a:hover {
+    color: var(--texto);
+}
+
+.portada {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 50px 8%;
+}
+
+.contenido-portada{
+    max-width: 500px;
+}
+
+.contenido-portada h1 {
+    font-size: 50px;
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.descripcion {
+    font-size: 22px;
+    line-height: 1.8;
+    margin: 30px 0;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 30px;
+    background-color: var(--rosa);
+    color: var(--texto);
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background-color: var(--rosa-claro);
+    transform: translateY(-3px);
+}
+
+.imagen-portada {
+    width: 45%;
+}
+
+.imagen-portada img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 200px 200px 10px 10px;
+}
+
+@media (max-width: 768px) {
+    .encabezado {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .encabezado nav {
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+    }
+
+    .portada {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 7%;
+    }
+
+    .imagen-portada {
+        width: 100%;
+    }
+
+    .imagen-portada img {
+        height: 300px;
+    }
+}
+
+h2 {
+    color: #b45f7b;
+    font-size: 25px;
+    border-bottom: 3px solid #e8b8c8;
+    padding-bottom: 8px;
+}
+
+ul {
+    list-style-type: none;
+}
+
+details {
+    background-color: var(--rosa);
+    border-radius: 25px;
+    padding: 15px 10px;
+    margin: 15px;
+    width: fit-content;
+    min-width: 250px;
+    transition: 0.3s;
+}
+
+.lista-servicios {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+details:hover {
+    background-color: var(--rosa-claro);
+    transform: scale(1.05);
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--texto);
+    font-size: 24px;
+    text-align: center;
+    list-style: none;
+}
+
+summary::-web-details-marker {
+    display: none;
+}
+
+details ul {
+    background: transparent;
+    padding: 10px;
+    margin-bottom: 0;
+    color: var(--texto);
+    font-size: 18px;
+}
+
+details[open] ul li {
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: aparecer 0.5s ease forwards;
+}
+
+details[open] ul li:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+details[open] ul li:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+details[open] ul li:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 240px);
+    justify-content: center;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.galeria img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.galeria img:hover {
+    transform: scale(1.05);
+}
+
+#visor {
+    position: fixed;
+    inset: 0;                      /* es lo mismo que top, right, bottom, left: 0 */
+    background: rgba(0, 0, 0, 0.85);
+    display: none;                 /* oculto hasta que el JS lo muestra */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+#servicios,
+#trabajos {
+    padding: 40px 8%;
+}
+
+#visor img {
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;   /* muestra la foto completa */
+}
+
+#visor span {
+    position: absolute;
+    top: 40px;
+    right: 45px;
+    font-size: 40px;
+    color: var(--blanco);
+    cursor: pointer;
+}
+
+.separador-flores {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 8%;
+}
+
+/* la línea que pasa por detrás de las flores */
+.separador-flores::before {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 50%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rosa), transparent);
+}
+
+.lirio {
+    position: relative;                  /* para quedar encima de la línea */
+    width: clamp(28px, 5vw, 46px);
+    height: clamp(28px, 5vw, 46px);
+    color: var(--rosa);                  /* el SVG usa este color (currentColor) */
+    animation: balanceo 4s ease-in-out infinite;
+}
+
+@keyframes balanceo {
+    0%, 100% { transform: rotate(-10deg) scale(0.92); }
+    50%      { transform: rotate(10deg)  scale(1.08); }
+}
+
+/* cada flor empieza en un momento distinto */
+.lirio:nth-child(2n) { animation-delay: -1s; }
+.lirio:nth-child(3n) { animation-delay: -2s; }
+.lirio:nth-child(5n) { animation-delay: -3s; }
+
+/* si la persona tiene activado "reducir movimiento", no se anima */
+@media (prefers-reduced-motion: reduce) {
+    .lirio { animation: none; }
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sofi nails</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header class="encabezado">
+
+            <a href="#inicio" class="logo">Sofi Nails</a>
+
+            <nav>
+
+                <a href = "#inicio">Inicio</a>
+
+                <a href = "#servicios">Servicios</a>
+
+                <a href = "#trabajos">Trabajos</a>
+
+            </nav>
+
+    </header>
+
+    <!-- Se dibuja UNA sola vez el lirio y luego se reutiliza -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+    <symbol id="lirio" viewBox="0 0 100 100">
+
+        <defs>
+
+            <path id="petalo" d="M50 50 C36 32 41 14 50 3 C59 14 64 32 50 50 Z"/>
+
+            <g id="estambre">
+
+                <path d="M50 50 Q53 38 50 28" stroke="#a96f7e" stroke-width="1.2" fill="none"/>
+
+                <ellipse cx="50" cy="26" rx="2" ry="3.2" fill="#e8a33d"/>
+
+            </g>
+
+        </defs>
+
+        <!-- 3 pétalos de atrás (más claros) -->
+        <use href="#petalo" transform="rotate(60 50 50)"  fill="currentColor" fill-opacity="0.65"/>
+
+        <use href="#petalo" transform="rotate(180 50 50)" fill="currentColor" fill-opacity="0.65"/>
+
+
+        <use href="#petalo" transform="rotate(300 50 50)" fill="currentColor" fill-opacity="0.65"/>
+
+        <!-- 3 pétalos de adelante -->
+        <use href="#petalo" transform="rotate(0 50 50)"   fill="currentColor"/>
+
+        <use href="#petalo" transform="rotate(120 50 50)" fill="currentColor"/>
+
+
+        <use href="#petalo" transform="rotate(240 50 50)" fill="currentColor"/>
+
+        <!-- estambres y centro -->
+        <use href="#estambre" transform="rotate(15 50 50)"/>
+
+        <use href="#estambre" transform="rotate(75 50 50)"/>
+
+        <use href="#estambre" transform="rotate(135 50 50)"/>
+
+        <use href="#estambre" transform="rotate(195 50 50)"/>
+
+        <use href="#estambre" transform="rotate(255 50 50)"/>
+
+        <use href="#estambre" transform="rotate(315 50 50)"/>
+
+        <circle cx="50" cy="50" r="3.2" fill="#a96f7e"/>
+
+    </symbol>
+
+</svg>
+
+<!-- La franja con las flores -->
+<div class="separador-flores" aria-hidden="true">
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+    <svg class="lirio"><use href="#lirio"/></svg>
+
+</div>
+
+    <main>
+
+        <section class = "portada" id = "inicio">
+
+            <div class = "contenido-portada">
+
+                <h1>Tu lugar de belleza y cuidado</h1>
+
+                <p class = "descripcion">En Sofi Nails, nos dedicamos a realzar tu belleza y cuidar de tus uñas con los mejores servicios. Manda mensaje para saber nuestras promociones de temporada.</p>
+
+                <a href = "https://wa.me/525661836323" class = "boton">Agenda tu cita</a>
+
+            </div>
+
+            <div class = "imagen-portada">
+
+                <img src = "imagenes/portada.jpeg" alt = "Imagen de portada">
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <section id="servicios">
+
+        <h2>Servicios</h2>
+
+        <div class = "lista-servicios">
+
+            <details>
+
+                <summary>Uñas</summary>
+
+                <ul>
+
+                    <li>Soft Gel</li>
+
+                    <li>Poly Gel</li>
+
+                    <li>Acrigel</li>
+
+                </ul>
+
+            </details>
+
+            <details>
+
+                <summary>Geles</summary>
+
+                <ul>
+                    <li>Gel semipermanente (Gelish)</li>
+
+                    <li>Rubber</li>
+
+                </ul>
+
+            </details>
+
+            <details>
+
+                <summary>Spa</summary>
+
+                <ul>
+
+                    <li>Manicure</li>
+
+                    <li>Pedicure</li>
+
+                </ul>
+
+            </details>
+
+        </div>
+
+    </section>
+
+    <section id="trabajos">
+        <h2>Imagenes de Trabajos</h2>
+        <div class="galeria">
+        <img src = "imagenes/Imagen1.jpeg" alt = "Imagen 1" onclick="ampliarImagen(this)">
+        <img src = "imagenes/Imagen2.jpeg" alt = "Imagen 2" onclick="ampliarImagen(this)">
+        <img src = "imagenes/Imagen3.jpeg" alt = "Imagen 3" onclick="ampliarImagen(this)">
+        <img src = "imagenes/Imagen4.jpeg" alt = "Imagen 4" onclick="ampliarImagen(this)">
+        </div>
+        <div id = "visor" onclick = "cerrarImagen()">
+            <span>&times;</span>
+            <img id = "imagenAmpliada" src = "" alt = "Imagen Ampliada">
+        </div>
+        <script src = "script.js"></script>
+    </section>
+</body>
+</html>
