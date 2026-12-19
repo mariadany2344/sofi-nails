@@ -170,7 +170,7 @@ summary {
     list-style: none;
 }
 
-summary::-web-details-marker {
+summary::-webkit-details-marker {
     display: none;
 }
 
